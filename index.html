@@ -65,13 +65,13 @@ button,select,input{font:inherit;color:inherit}
  <div class="wrap">
   <div>
    <h1>LogiXair risk study</h1>
-   <p>Four risks score 20 out of 25 and decide the L560 programme: tilt-wing transition at full payload, hybrid power through transition, no certification path for a 1,600 kg unmanned cargo aircraft, and runway until the next round closes. Each phase gate is built to retire them in order.</p>
+   <p>Four of 40 risks score 20 out of 25 and decide the L560 programme: tilt-wing transition at 300 kg, hybrid power through transition, no certification path for a 1,600 kg unmanned cargo aircraft, and runway until the next round closes. Each phase gate is built to retire them in order.</p>
    <div class="figs" id="figs"></div>
    <div class="asof">Status as of 8 December 2026 · Overwrite Robotics Private Limited</div>
   </div>
   <div class="hm">
    <h3>Where the 40 risks sit</h3>
-   <p class="sub">Current likelihood × impact of every tracked risk. Click a cell to filter the register.</p>
+   <p class="sub">Current likelihood × impact. Click a cell to filter the register.</p>
    <div class="grid" id="grid" role="grid" aria-label="Risk heat map"></div>
    <div class="xl"><span></span><span>Rare</span><span>Unlikely</span><span>Possible</span><span>Likely</span><span>Almost certain</span></div>
    <div class="axt"><span>Impact ↑ · Likelihood →</span><span class="key"><span><i style="background:var(--hi)"></i>High 15–25</span><span><i style="background:var(--md)"></i>Medium 8–14</span><span><i style="background:var(--lo)"></i>Low 1–7</span></span></div>
@@ -85,7 +85,7 @@ button,select,input{font:inherit;color:inherit}
 .nav a{flex:none;color:var(--blue);text-decoration:none;font-weight:500;font-size:14.5px;padding:8px 12px;border-radius:8px}
 .nav a:hover{background:var(--tint)}
 </style>
-<nav class="nav"><div class="wrap scroll"><a href="#register">Register</a><a href="#contingency">Contingency</a><a href="#progress">Progress</a><a href="#timeline">Timeline</a></div></nav>
+<nav class="nav"><div class="wrap scroll"><a href="#register">Register</a><a href="#contingency">Contingency</a><a href="#progress">Progress</a><a href="#timeline">Timeline</a><a href="#confirm">To confirm</a></div></nav>
 
 <style>
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
@@ -206,43 +206,60 @@ button,select,input{font:inherit;color:inherit}
 </div></section>
 
 <style>
+.conf{width:100%;border-collapse:collapse;font-size:15px}
+.conf th{text-align:left;font-size:13px;font-weight:500;color:var(--quiet);padding:8px;border-bottom:2px solid var(--blue)}
+.conf td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.conf td:first-child{font-weight:500;white-space:nowrap}
+.gov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.gov div{border-top:3px solid var(--blue);padding-top:10px}
+.gov b{display:block;margin-bottom:4px}
 footer{padding:20px max(5vw,16px) 36px;font-size:13.5px;color:var(--quiet);border-top:1px solid var(--rule)}
 footer a{color:var(--blue)}
 </style>
-<footer><div class="wrap">Sources: LogiXair Thesis v6 (July 2026), CPT_V1_VTOLCARGO, company IP and funding records. Drone Rules applicability (up to 500 kg; heavier aircraft fall under the Aircraft Rules, 1937): <a href="https://www.indiabudget.gov.in/economicsurvey/ebook_es2022/files/basic-html/page361.html">Economic Survey 2021–22</a>. Scores are internal estimates.</div></footer>
+<section class="band" id="confirm"><div class="wrap">
+ <h2>Assumptions to confirm</h2>
+ <p class="lead">Several figures differ between the company's own documents. Until one master assumptions sheet feeds all of them, investors and regulators will see conflicting numbers (risk P5).</p>
+ <div class="scroll"><table class="conf stack"><thead><tr><th>Item</th><th>What the documents say</th><th>Action</th></tr></thead><tbody id="conf"></tbody></table></div>
+ <div class="gov">
+  <div><b>Monthly</b>Directors review every High risk and its trigger.</div>
+  <div><b>Quarterly</b>Full register re-scored with mentors and advisors.</div>
+  <div><b>Every phase gate</b>All 40 risks re-scored against the gate evidence. Owners still to be assigned.</div>
+ </div>
+</div></section>
+<footer><div class="wrap">Sources: LogiXair Thesis v6 (July 2026), CPT_V1_VTOLCARGO, company IP and funding records. Drone Rules applicability (up to 500 kg; heavier aircraft fall under the Aircraft Rules, 1937): <a href="https://www.indiabudget.gov.in/economicsurvey/ebook_es2022/files/basic-html/page361.html">Economic Survey 2021–22</a>. Scores are internal estimates; items marked “confirm” are assumptions.</div></footer>
 
 <script>
 {
 const CAT={T:"Technology",O:"Operational",R:"Regulatory",F:"Financial",M:"Market",S:"Security",P:"People & execution"};
 const R=[
-["T1","Tilt-wing transition at full payload is unproven at this scale; rotor–airframe coupling does not show fully in simulation",4,5,8,"P0 winghead rig proves transition before airframe orders; control architecture from founder's multi-body dynamics work with Prof. Vishnu Unni (IIT Hyderabad); conservative flight envelope; staged payload build-up (20 kg pod on L256 first)","P0 planned May–Oct 2026; subscale tilt-wing flown; completion of winghead transition cycle to confirm"],
+["T1","Tilt-wing transition at 300 kg payload is unproven at this scale; rotor–airframe coupling does not show fully in simulation",4,5,8,"P0 winghead rig proves transition before airframe orders; control architecture from founder's multi-body dynamics work with Prof. Vishnu Unni (IIT Hyderabad); conservative flight envelope; staged payload build-up (20 kg pod on L256 first)","P0 planned May–Oct 2026; subscale tilt-wing flown; completion of winghead transition cycle to confirm"],
 ["T2","Hybrid powertrain must deliver uninterrupted power while rotor angle, airspeed and thrust change together",4,5,8,"Co-develop power management with Honeywell Aerospace India on their test bench against the transition power profile before integration; load-based switching circuit; battery covers hover peaks, generator covers cruise","6 kW validated; scaling to 90–110 kW; switching circuit new version in prototyping"],
 ["T3","Scale-up from TRL 6 subscale/L256 to the full L560 (TRL 9) uncovers new failure modes",3,5,6,"Phase gates P0→P1→P2; each phase ends in hardware evidence, not design reviews; L256 full mission profile as stepping stone","Two prototypes at TRL 6 and TRL 3"],
-["T4","Weight growth erodes payload-range: MTOW estimate has moved from 1,350 kg to about 1,600 kg",3,4,6,"Weight budget per subsystem with monthly review; Fraunhofer composite structures validated against weight targets; hold the payload-range design requirements, trade range before payload","MTOW estimate ~1,600 kg; weight budget tracked per subsystem"],
+["T4","Weight growth erodes payload-range: MTOW estimate has moved from 1,350 kg to about 1,600 kg",3,4,6,"Weight budget per subsystem with monthly review; Fraunhofer composite structures validated against weight targets; hold 300 kg / 600 km design point, trade range before payload","MTOW ~1,600 kg; Regulation_V1 still shows 1,350 kg"],
 ["T5","Autonomy, flight-control redundancy and command-link reliability over 200–600 km legs",3,4,6,"Redundant flight computers; dual C2 links (terrestrial + satellite); automated return-to-base; UWB precision landing; flight-data logging from day one","UWB landing in simulation; telemetry and HUMS software in service on own aircraft"],
 ["T6","Certifiable components (motors, generators, avionics) are import-dependent, against an 85% Made-in-India target",3,3,4,"Dual-source critical parts; Honeywell for certifiable subsystems; qualify Indian Tier-1 suppliers by P2; vendor lock at P2","Supply chain ad hoc; Fraunhofer + Honeywell engaged"],
 ["O1","Flight-test incident destroys a prototype (₹4.5–5.25 Cr each) or injures people",3,5,6,"Written flight-test safety plan; small envelope-expansion steps; tethered and low-altitude transition tests first; geofenced range; hull and third-party insurance; spare long-lead parts","Test discipline in place on subscale aircraft; L560 test plan and range to confirm"],
 ["O2","Utilisation and load factor fall below plan; jobs under 200 km or 220 kg dilute economics",3,4,6,"Only legs ≥200 km and pods ≥220 kg at standard tariff, surcharge below; route-by-route rollout on dense lanes; partner supplies volume","Rule set; 4 LOI routes identified; utilisation assumptions in the ops twin"],
-["O3","Monsoon, high temperatures and wind reduce flyable days and payload",4,3,6,"Weather-limited ops envelope defined in P2; seasonal schedule in projections; route choice by climate data; power margin for hot-day hover","Not yet modelled in projections"],
+["O3","Monsoon, high temperatures and wind reduce flyable days and payload",4,3,6,"Weather-limited ops envelope defined in P2; seasonal schedule in projections; route choice by climate data; power margin for hot-day hover","Not yet modelled in projections (confirm)"],
 ["O4","Pod swap under 6 minutes and hub ground handling do not work at partner depots",3,3,4,"Patent-pending pod interface tested on PoC aircraft; standard pallets (two per pod); ground-handling trial at a partner depot in P2","Pod built and tested on PoC aircraft"],
 ["O5","Remote pilots, maintenance engineers and ground crew not available at fleet scale",3,3,6,"In-house training from P2; remote-pilot training partnership; one-to-many supervision as autonomy matures","1 pilot per aircraft at ₹14 L/yr assumed"],
 ["O6","Maintenance cost assumptions (basic every 175 FH, full every 850 FH) prove optimistic",3,3,4,"Track actual cost per FH from L256 and P2; own predictive-maintenance software; separate company-level parts budget","Assumptions set; no fleet data yet"],
-["R1","No certification basis for an unmanned cargo aircraft of ~1,600 kg; full EASA/DGCA type certification takes 3–5 years and can slip",4,5,10,"Co-develop the rule set with DGCA; own certification plan (Regulation_V1); P2 revenue does not depend on type cert; every P2 flight hour feeds the evidence package; Honeywell builds certifiable subsystems bottom-up","DGCA co-development under way; own certification plan published"],
+["R1","No certification basis for an unmanned cargo aircraft of ~1,600 kg; full EASA/DGCA type certification takes 3–5 years and can slip",4,5,10,"Co-develop the rule set with DGCA; own certification plan (Regulation_V1); P2 revenue does not depend on type cert; every P2 flight hour feeds the evidence package; Honeywell builds certifiable subsystems bottom-up","DGCA co-development under way; Regulation_V1 published (MTOW needs update)"],
 ["R2","Airspace access: BVLOS corridors at 1,000–6,000 ft shared with manned traffic; no approvals yet",4,4,8,"Hyderabad–Vijayawada and Mumbai–Nashik as test corridors; detect-and-avoid and transponder; segregated corridors with AAI; start in low-density airspace (offshore, defence ranges)","Corridors identified; no filing yet"],
 ["R3","Military airworthiness clearance for Navy ship-to-shore use takes longer than planned",3,4,6,"Navy as co-development partner jointly setting requirements; engage military airworthiness authorities early; NCNC trials first","Mumbai Naval Dockyard discussion active"],
 ["R4","Offshore airworthiness approval (P2 revenue) not granted in time",3,4,6,"File the offshore case early in P2 using defence data; partner with an operator already running helicopter operations","Not started (planned P2)"],
 ["R5","Export and foreign operations: Saudi, UAE and Indian export controls delay international pilots",3,3,4,"One-off demo/POC permissions instead of full certification; returnable demo shipment; partner's local entity holds filings","Saudi demo targeted Mar–Apr 2027 with the 12 kg system"],
-["R6","Insurance for a novel unmanned aircraft is unavailable or expensive (3% of hull assumed)",3,3,4,"Engage aviation insurers in P1 with the safety case; build loss data in P2; pooled cover with logistics partners","3% of hull is an own estimate"],
-["F1","Runway: equity round not closed before P1 hardware orders are needed",4,5,8,"Pre-Series A of USD 6M; tranche spend against milestones; RDI Fund application alongside; grants bridge; hold long-lead orders until funds are committed","Round in progress; ₹55 L grants received"],
-["F2","Unit cost uncertainty: ₹4 Cr planning vs ₹5.5–6 Cr low-rate production vs ₹4.5–5.25 Cr flight-test aircraft",4,4,8,"Should-cost model by subsystem; design-to-cost targets; 85% Indian content; ₹6 Cr sensitivity case; cost-plus pricing absorbs part of a rise","Should-cost model in progress"],
-["F3","Fleet financing: ~700 aircraft by FY2033–34 assumes 60% debt at 10.5% over 6 years; lenders may not finance a new type",3,4,6,"Equity-funded fleet on contracted routes first; leasing and partner co-investment; export-credit and infrastructure finance; show cost recovery over first 50% of life","Debt terms are own estimates"],
+["R6","Insurance for a novel unmanned aircraft is unavailable or expensive (3% of hull assumed)",3,3,4,"Engage aviation insurers in P1 with the safety case; build loss data in P2; pooled cover with logistics partners","3% of hull is an own estimate (confirm)"],
+["F1","Runway: equity round not closed before P1 hardware orders are needed",4,5,8,"Pre-pre-Series A of about USD 6M (up to 10M) with a USD 3.75M fallback over 14 months; tranche against milestones; RDIF ₹100 Cr alongside ₹150 Cr equity; grants bridge; hold P1 long-lead orders until funds are committed","Use-of-funds versions for 3.75M / 6.75M / 10M in preparation; RDIF DPR in preparation; ₹55 L grants received"],
+["F2","Unit cost uncertainty: ₹4 Cr planning vs ₹5.5–6 Cr low-rate production vs ₹4.5–5.25 Cr flight-test aircraft",4,4,8,"Should-cost model by subsystem; design-to-cost targets; 85% Indian content; ₹6 Cr sensitivity case; cost-plus pricing absorbs part of a rise","Figures differ across documents; one cost basis to agree"],
+["F3","Fleet financing: ~700 aircraft by FY2033–34 assumes 60% debt at 10.5% over 6 years; lenders may not finance a new type",3,4,6,"Equity-funded fleet on contracted routes first; leasing and partner co-investment; export-credit and infrastructure finance; show cost recovery over first 50% of life","Debt terms are own estimates (confirm)"],
 ["F4","Early revenue slips: defence contracts and pilots take longer to sign",3,4,6,"Several defence leads in parallel (Navy co-development, RFIs, iDEX/TDF); offshore as second early market; burn tied to milestones","Navy discussion active; no contract yet"],
 ["F5","Dilution and dependence on non-dilutive funding that may arrive late or as a loan",3,3,6,"Prefer RDIF as equity, accept loan; milestone-based step-ups; 18–24 month runway after each round","RDIF project start 1 Jan 2027; instrument not decided"],
 ["F6","Foreign-exchange exposure on imported components and EUR costs",3,2,4,"Price imports in INR where possible; contingency line; localise high-value parts by P3","Standard costing exchange rate used"],
-["M1","LOIs and partner interest do not convert into paid route contracts",3,4,6,"LOI → MOU → service agreement with dated steps; route co-development; demos for 4 logistics providers; several partners at once","LOI signed (4 routes, $12M+ annualised potential); strategic talks with a large logistics company"],
+["M1","LOIs and partner interest do not convert into paid route contracts",3,4,6,"LOI → MOU → service agreement with dated steps; route co-development; demos for 4 logistics providers; several partners at once","LOI signed (4 routes, $12M+ annualised potential); Rhenus talks on investment and volumes"],
 ["M2","Price (₹0.10/kg-km dry to ₹0.18–0.22 cold chain) not competitive with express trucking on some lanes",3,4,6,"Target lanes where trucks take 16–18 h for 500 km and time has value (pharma, cold chain, spares); cost-plus price per flight; minimum charge below 200 km / 220 kg","Tariffs set; lane-by-lane trucking comparison not yet done"],
 ["M3","Competitors reach market first: global cargo VTOL developers, heavy-lift drones, helicopters offshore",3,3,6,"300 kg / 600 km niche; IP on configuration and pods; operator model (carrier, not aircraft seller); certification as moat once crossed","Competitor tracking informal"],
-["M4","Partner terms lock LogiXair in: country-wide exclusivity or right of first refusal",3,3,4,"Exclusivity limited to jointly developed corridors; milestone-vested strategic equity; mutual-cost MOUs","Partner terms under negotiation"],
+["M4","Partner terms lock LogiXair in: country-wide exclusivity or right of first refusal",3,3,4,"Exclusivity limited to jointly developed corridors; milestone-vested strategic equity (1% Rhenus); mutual-cost MOUs","Rhenus terms decided; Saudi draft MOU one-sided (clauses 3.3, 3.5), under negotiation"],
 ["M5","Defence procurement cycles are long; Navy interest takes years to become an order",4,3,6,"Navy as co-development partner with joint requirements; RDIF project led by ship-to-shore and forward-base resupply; export defence leads","Discussion active; RDIF framing set"],
 ["M6","Public acceptance: noise and safety concerns over corridors and hubs",2,3,3,"Corridors away from dense housing; hubs at existing logistics parks; publish safety record; cargo only","Not started"],
 ["S1","Command-link jamming or hijack, GNSS spoofing; aircraft lost or misused",3,5,6,"Encrypted, authenticated C2; multi-constellation GNSS with NavIC plus inertial and visual cross-checks; spoof detection; safe return on link loss; penetration test before P2","Architecture defined; no external security test yet"],
@@ -251,8 +268,10 @@ const R=[
 ["S4","Physical security: cargo theft or tampering, sabotage at hubs or test sites",2,3,3,"IoT tamper-evident pods with tracking; controlled-access hubs; chain-of-custody records","Pod IoT tracking designed"],
 ["S5","Export control and security vetting of staff and partners on defence work",2,3,3,"Partition defence data; vetting for defence projects; anonymise defence primes externally","Anonymising primes already practised"],
 ["P1","Hiring: experienced engineers in flight controls, hybrid powertrain and certification are scarce",4,4,8,"Budget senior hires in the round; ESOP pool; Honeywell and HAL/ADA alumni networks; IIT Hyderabad link; advisors Prakash Eeralli and Prof. Vishnu Unni","Hiring open; team ~15"],
+["P2","Key-person dependency: founder leads both the business and transition-control engineering",3,5,6,"Hire a chief engineer / head of flight controls; document the control architecture; key-person insurance; COO owns operations and partners","No deputy for control architecture yet"],
 ["P3","Focus dilution: many proposal-stage side projects compete for founder and engineer time",4,3,6,"A side project proceeds only if customer-funded and it advances L560 technology or revenue; cap side-project hours; quarterly portfolio review","All side projects proposal-stage only"],
-["P4","Partner dependency: Fraunhofer or Honeywell scope, priority or terms change",2,4,4,"Written scopes with deliverables and IP terms; second-source options for composites and subsystem testing","Both partnerships active"]
+["P4","Partner dependency: Fraunhofer or Honeywell scope, priority or terms change",2,4,4,"Written scopes with deliverables and IP terms; second-source options for composites and subsystem testing","Both partnerships active"],
+["P5","Plans disagree across documents (dates, MTOW, unit cost, fleet start), weakening investor and regulator confidence",4,3,3,"One master assumptions sheet feeding thesis site, Regulation_V1, financial model, RDIF DPR and decks; version date on every document","Known gaps listed under To confirm"]
 ].map(r=>({id:r[0],c:r[0][0],t:r[1],L:r[2],I:r[3],s:r[2]*r[3],tg:r[4],m:r[5],w:r[6]}));
 const band=s=>s>=15?"h":s>=8?"m":"l";
 const $=id=>document.getElementById(id);
@@ -276,7 +295,7 @@ function list(){
  let v=R.filter(r=>(!st.cat||r.c===st.cat)&&(!st.cell||st.cell===r.L+"-"+r.I)&&(!st.band||band(r.s)===st.band)&&(!st.q||(r.id+" "+r.t+" "+r.m+" "+r.w).toLowerCase().includes(st.q)));
  v.sort(st.sort==="id"?(a,b)=>a.id.localeCompare(b.id):st.sort==="gap"?(a,b)=>(b.s-b.tg)-(a.s-a.tg):(a,b)=>b.s-a.s||a.id.localeCompare(b.id));
  $("count").textContent=`${v.length} of ${R.length} risks`+(st.cell?` · cell L${st.cell.replace("-"," × I")}`:"");
- $("rows").innerHTML=v.length?v.map(r=>`<tr class="r" data-id="${r.id}" tabindex="0" aria-expanded="${st.open===r.id}"><td class="id">${r.id}</td><td>${r.t}</td><td class="hide-s" style="white-space:nowrap;color:var(--quiet)">${CAT[r.c]}</td><td class="sc"><span class="badge ${band(r.s)}">${r.s}</span></td><td class="hide-s"><div class="dumb"><div class="ln" style="left:${r.tg*4}%;width:${(r.s-r.tg)*4}%"></div><div class="b" style="left:${r.tg*4}%"></div><div class="a" style="left:${r.s*4}%"></div></div></td><td class="sc"><span class="badge ${band(r.tg)}">${r.tg}</span></td></tr>`+(st.open===r.id?`<tr class="det"><td colspan="6"><dl><dt>Likelihood × impact</dt><dd>${r.L} × ${r.I} = ${r.s} (${{h:"High",m:"Medium",l:"Low"}[band(r.s)]}); target ${r.tg}</dd><dt>Mitigation</dt><dd>${r.m}</dd><dt>Where we are</dt><dd>${r.w}</dd></dl></td></tr>`:"")).join(""):`<tr><td colspan="6" class="empty">No risks match. Clear the filters to see every risk.</td></tr>`;
+ $("rows").innerHTML=v.length?v.map(r=>`<tr class="r" data-id="${r.id}" tabindex="0" aria-expanded="${st.open===r.id}"><td class="id">${r.id}</td><td>${r.t}</td><td class="hide-s" style="white-space:nowrap;color:var(--quiet)">${CAT[r.c]}</td><td class="sc"><span class="badge ${band(r.s)}">${r.s}</span></td><td class="hide-s"><div class="dumb"><div class="ln" style="left:${r.tg*4}%;width:${(r.s-r.tg)*4}%"></div><div class="b" style="left:${r.tg*4}%"></div><div class="a" style="left:${r.s*4}%"></div></div></td><td class="sc"><span class="badge ${band(r.tg)}">${r.tg}</span></td></tr>`+(st.open===r.id?`<tr class="det"><td colspan="6"><dl><dt>Likelihood × impact</dt><dd>${r.L} × ${r.I} = ${r.s} (${{h:"High",m:"Medium",l:"Low"}[band(r.s)]}); target ${r.tg}</dd><dt>Mitigation</dt><dd>${r.m}</dd><dt>Where we are</dt><dd>${r.w}</dd></dl></td></tr>`:"")).join(""):`<tr><td colspan="6" class="empty">No risks match. Clear the filters to see all 40.</td></tr>`;
 }
 function toggle(id){st.open=st.open===id?"":id;list()}
 $("rows").addEventListener("click",e=>{const t=e.target.closest("tr.r");if(t)toggle(t.dataset.id)});
@@ -287,9 +306,10 @@ const C=[
 ["T2","Hybrid powertrain","Generator plus battery cannot hold the transition power profile on the Honeywell bench","Larger battery buffer for transition at a range penalty; fly P1 on reduced range; second generator supplier","Founder / CEO with Honeywell"],
 ["R1","Certification basis","No agreed certification basis with DGCA by end of P1","Run P2 on defence (NCNC) and offshore permissions; EASA route in parallel; sell aircraft and systems to defence while the civil route matures","CEO"],
 ["R2","Airspace","No BVLOS corridor approval by start of P2","Operate inside defence ranges, offshore and island routes; segregated test corridors with AAI","COO"],
-["F1","Runway","Under 9 months of cash and no signed term sheet","Switch to a reduced 14-month plan; pause P1 long-lead orders; draw RDIF tranche or bridge note; take customer-funded work that uses L560 subsystems","CEO with board"],
+["F1","Runway","Under 9 months of cash and no signed term sheet","Switch to the USD 3.75M / 14-month plan; pause P1 long-lead orders; draw RDIF tranche or bridge note; take customer-funded work that uses L560 subsystems","CEO with board"],
 ["F2","Unit cost","Should-cost model shows over ₹6 Cr per aircraft at low-rate production","Raise tariff within the cost-plus model; focus on higher-value lanes (cold chain, defence); design-to-cost sprint on the three costliest subsystems","CEO / COO"],
 ["P1","Hiring","Key role unfilled 4 months after opening","Contract the work to Honeywell, Fraunhofer or IIT Hyderabad; consultant certification manager; hire from abroad","COO"],
+["P2","Key person","Founder unavailable more than 4 weeks","Documented control architecture and test procedures; chief engineer acts; advisors cover certification decisions","Directors"],
 ["O1","Test aircraft loss","Loss of a flight-test aircraft","Insurance claim; spare long-lead kit to rebuild; root-cause review before next flight; pause envelope expansion","Flight test lead"],
 ["S1","Link security","Spoofing or link-loss event in test","Ground the type until fixed; independent security review","CTO / flight test lead"]];
 $("cards").innerHTML=C.map(c=>`<div class="card"><h3>${c[0]} · ${c[1]}</h3><p class="tg"><b>Trigger:</b> ${c[2]}</p><p>${c[3]}</p><div class="own">Decides: ${c[4]}</div></div>`).join("");
@@ -303,11 +323,11 @@ const A=[
 ["Composite structures with Fraunhofer","T4, T6",1,"Partnership active; weight targets being validated"],
 ["Certifiable subsystems with Honeywell Aerospace India","T2, R1",1,"Co-development active"],
 ["Hybrid powertrain scale-up 6 kW → 90–110 kW","T2",1,"6 kW validated; switching circuit new version in prototyping"],
-["RDI Fund project application","F1, M5",1,"Application in preparation"],
+["RDIF ₹250 Cr project (₹100 Cr RDIF + ₹150 Cr equity)","F1, M5",1,"DPR on contact's template; project start 1 Jan 2027"],
 ["Navy ship-to-shore co-development","M5, R3, F4",1,"Discussion active with Mumbai Naval Dockyard"],
-["Partner terms with logistics and regional partners","M4",1,"Negotiations in progress"],
-["DGCA regulation co-development; Regulation_V1","R1",2,"Agree certification basis for ~1,600 kg MTOW"],
-["Pre-Series A (USD 6M)","F1, F5",2,"Round in progress"],
+["Partner terms (Rhenus vesting; Saudi MOU)","M4",1,"Rhenus terms decided; Saudi MOU counter-position sent"],
+["DGCA regulation co-development; Regulation_V1","R1",2,"Agree certification basis for ~1,600 kg MTOW; update V1 from 1,350 kg"],
+["Pre-pre-Series A (USD 6M, 3.75M fallback)","F1, F5",2,"Use-of-funds versions for 3.75M / 6.75M / 10M in preparation"],
 ["P0 winghead transition proof","T1, T2",4,"Planned May–Oct 2026; completion status to confirm"],
 ["Corridor and BVLOS approvals","R2",3,"Start filing with first corridor in P1"],
 ["Offshore airworthiness filing","R4",3,"Planned for P2"],
@@ -333,8 +353,9 @@ $("yrs").innerHTML=yrs.map(y=>`<span style="left:${X(y+"-01-01")}%">${y}</span>`
 const now=new Date(),td=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`,tx=Math.min(100,Math.max(0,X(td)));
 $("tl").innerHTML=T.map((t,i)=>{const a=X(t[2]),b=X(t[3]),one=t[2]===t[3],lab=one?my(t[2]):t[3]==="2030-06-30"?my(t[2])+" onward":my(t[2])+" to "+my(t[3]);const right=b>72;return `<div class="tl-row"><div class="n">${t[0]}<small>${t[1]}</small></div><div class="track" title="${lab}">${yrs.map(y=>`<div class="grid-l" style="left:${X(y+"-01-01")}%"></div>`).join("")}${i===1?`<div class="today" style="left:${tx}%"><b>Today</b></div>`:i>1?`<div class="today" style="left:${tx}%;top:0"></div>`:""}${one?`<div class="dia" style="left:${a}%"></div>`:`<div class="span${t[4]?" ph":""}" style="left:${a}%;width:${b-a}%"></div>`}<span class="dl" style="${right?`right:${100-a+1.5}%`:`left:calc(${b}% + 12px)`}">${lab}</span></div></div>`}).join("");
 
-$("gates").innerHTML=[["G0 · end of P0","Winghead assembled, ground-tested, transition cycle validated; powertrain holds the transition power profile on the bench","T1, T2","Oct 2026"],["G1 · end of P1","Full mission profile flown: 300 kg, 600 km, VTOL from 7 m × 5 m","T3, T4, T5","Aug 2027"],["G2 · end of P2","Defence pilots live, Navy ship-to-shore operational, first revenue logged, offshore airworthiness filing made","F4, R3, R4, O1","Mar 2028"],["G3 · in P3","Offshore routes revenue-positive, commercial type certification filed, 10+ middle-mile routes with fleet deployed","R1, R2, M1, M2","From Apr 2028"]].map(g=>`<tr><td data-l="Gate" style="font-weight:500;white-space:nowrap">${g[0]}</td><td data-l="Evidence">${g[1]}</td><td data-l="Retires" style="white-space:nowrap">${g[2]}</td><td data-l="Planned" style="white-space:nowrap">${g[3]}</td></tr>`).join("");
+$("gates").innerHTML=[["G0 · end of P0","Winghead assembled, ground-tested, transition cycle validated; powertrain holds the transition power profile on the bench","T1, T2","Oct 2026 (confirm)"],["G1 · end of P1","Full mission profile flown: 300 kg, 600 km, VTOL from 7 m × 5 m","T3, T4, T5","Aug 2027"],["G2 · end of P2","Defence pilots live, Navy ship-to-shore operational, first revenue logged, offshore airworthiness filing made","F4, R3, R4, O1","Mar 2028"],["G3 · in P3","Offshore routes revenue-positive, commercial type certification filed, 10+ middle-mile routes with fleet deployed","R1, R2, M1, M2","From Apr 2028"]].map(g=>`<tr><td data-l="Gate" style="font-weight:500;white-space:nowrap">${g[0]}</td><td data-l="Evidence">${g[1]}</td><td data-l="Retires" style="white-space:nowrap">${g[2]}</td><td data-l="Planned" style="white-space:nowrap">${g[3]}</td></tr>`).join("");
 
+$("conf").innerHTML=[["P0 status","Thesis plans P0 May–Oct 2026; completion not recorded","Confirm whether the transition cycle is validated; update G0"],["L560 MTOW","~1,600 kg (current estimate) vs 1,350 kg (Regulation_V1)","Update Regulation_V1 and the certification basis"],["Payload","300 kg design point; operating band 220–250 kg per pod","State both: design maximum vs planning load"],["Unit cost","₹4 Cr (planning) vs ₹5.5–6 Cr (low-rate) vs ~₹4 Cr (high-rate)","Agree one base case and one sensitivity case"],["Commercial start","Thesis P3 from Apr 2028 vs fleet additions from 2029 in the financial model","Align the thesis roadmap with the 5-year projections"],["Altitude","3,500 ft AGL cap vs 1,000–6,000 ft operating band","Confirm which applies to the corridor filing"],["Round size","Thesis USD 3.75M seed; now USD 6M target (up to 10M, 3.75M fallback)","Update thesis site and decks after the round is sized"],["Insurance, pilots, debt","3% of hull; 1 remote pilot at ₹14 L/yr; 60% debt at 10.5% over 6 years","Confirm with insurer, training partner and lenders"]].map(c=>`<tr><td data-l="Item">${c[0]}</td><td data-l="Documents say">${c[1]}</td><td data-l="Action">${c[2]}</td></tr>`).join("");
 
 heat();list();
 }
